@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaFlow — The Future of Workflow</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --lava-red: #ff2200;
+  --lava-orange: #ff6600;
+  --lava-yellow: #ffaa00;
+  --lava-glow: #ff4400;
+  --dark-bg: #0a0a0a;
+  --dark-surface: #111111;
+  --dark-card: #181818;
+  --text-primary: #f0ece4;
+  --text-muted: #888880;
+  --accent-cool: #00d4ff;
+  --tower-brown: #8B4513;
+  --tower-stone: #6b7280;
+  --tower-highlight: #9ca3af;
+  --player-color: #00d4ff;
+  --safe-green: #00ff88;
+  --combo-gold: #ffd700;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f8f7f4;
+  color: #1a1a1a;
+  overflow-x: hidden;
+  transition: background 0.5s ease;
+}
+
+body.game-mode {
+  background: var(--dark-bg);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ============================================================
+   LANDING PAGE STYLES
+   ============================================================ */
+#landing-page {
+  min-height: 100vh;
+  background: #f8f7f4;
+}
+
+/* NAV */
+.lp-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 5vw;
+  background: rgba(248,247,244,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.lp-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.04em;
+  color: #1a1a1a;
+}
+
+.lp-logo span { color: #ff6600; }
+
+.lp-nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.lp-nav-links a {
+  text-decoration: none;
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.lp-nav-links a:hover { color: #1a1a1a; }
+
+.lp-nav-cta {
+  background: #1a1a1a;
+  color: #f8f7f4 !important;
+  padding: 0.55rem 1.4rem;
+  border-radius: 100px;
+  font-weight: 500 !important;
+  font-size: 0.88rem !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+
+.lp-nav-cta:hover { background: #333 !important; transform: translateY(-1px); }
+
+/* HERO */
+.lp-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 8rem 5vw 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.lp-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,102,0,0.1);
+  border: 1px solid rgba(255,102,0,0.3);
+  color: #ff6600;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  animation: fadeSlideUp 0.8s ease both;
+}
+
+.lp-hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  color: #1a1a1a;
+  max-width: 800px;
+  animation: fadeSlideUp 0.8s 0.1s ease both;
+}
+
+.lp-hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, #ff6600, #ff2200);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.lp-hero p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #666;
+  max-width: 520px;
+  line-height: 1.7;
+  margin: 1.5rem 0 2.5rem;
+  font-weight: 300;
+  animation: fadeSlideUp 0.8s 0.2s ease both;
+}
+
+.lp-hero-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  animation: fadeSlideUp 0.8s 0.3s ease both;
+}
+
+.btn-primary-lp {
+  background: #1a1a1a;
+  color: #f8f7f4;
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.btn-primary-lp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.btn-secondary-lp {
+  background: transparent;
+  color: #1a1a1a;
+  border: 1.5px solid rgba(0,0,0,0.2);
+  padding: 0.85rem 2rem;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.btn-secondary-lp:hover {
+  border-color: rgba(0,0,0,0.5);
+  transform: translateY(-2px);
+}
+
+/* Hero visual */
+.lp-hero-visual {
+  margin-top: 4rem;
+  width: min(700px, 90vw);
+  height: 320px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+  overflow: hidden;
+  position: relative;
+  animation: fadeSlideUp 0.8s 0.4s ease both;
+}
+
+.lp-hero-visual-inner {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  padding: 20px;
+}
+
+.lp-metric-card {
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.lp-metric-card .metric-bar {
+  width: 100%;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  animation: barGrow 1s ease both;
+}
+
+.lp-metric-card .metric-label {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+}
+
+.lp-metric-card .metric-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f0ece4;
+}
+
+/* FEATURES */
+.lp-features {
+  padding: 6rem 5vw;
+  background: #f0ede8;
+}
+
+.lp-section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff6600;
+  margin-bottom: 1rem;
+}
+
+.lp-section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1a1a1a;
+  max-width: 500px;
+  line-height: 1.1;
+  margin-bottom: 4rem;
+}
+
+.lp-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.lp-feature-card {
+  background: #f8f7f4;
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.lp-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.lp-feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff6600, #ff2200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+}
+
+.lp-feature-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+  color: #1a1a1a;
+}
+
+.lp-feature-card p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* TESTIMONIALS */
+.lp-testimonials {
+  padding: 6rem 5vw;
+  background: #f8f7f4;
+}
+
+.lp-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.lp-testimonial-card {
+  background: #f0ede8;
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.lp-testimonial-stars {
+  color: #ff6600;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.lp-testimonial-card p {
+  font-size: 0.92rem;
+  color: #444;
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 1.2rem;
+}
+
+.lp-testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lp-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: white;
+}
+
+.lp-testimonial-author-info strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.lp-testimonial-author-info span {
+  font-size: 0.78rem;
+  color: #888;
+}
+
+/* CTA SECTION */
+.lp-cta {
+  padding: 6rem 5vw;
+  background: #1a1a1a;
+  text-align: center;
+}
+
+.lp-cta h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: #f8f7f4;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.lp-cta p {
+  color: rgba(248,247,244,0.5);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Background grid decoration */
+.lp-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+/* Orb decoration */
+.lp-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.lp-orb-1 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #ff6600, transparent);
+  top: 10%; right: -10%;
+}
+
+.lp-orb-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #ff2200, transparent);
+  bottom: 20%; left: -5%;
+}
+
+/* ============================================================
+   WARNING / TRANSITION OVERLAY
+   ============================================================ */
+#warning-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0,0,0,0.95);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#warning-overlay.active {
+  display: flex;
+}
+
+.warning-stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 20px,
+    rgba(255,34,0,0.06) 20px,
+    rgba(255,34,0,0.06) 40px
+  );
+  animation: stripeMove 2s linear infinite;
+}
+
+@keyframes stripeMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 56px 56px; }
+}
+
+.warning-icon {
+  font-size: 5rem;
+  animation: warningPulse 0.4s ease infinite alternate;
+  filter: drop-shadow(0 0 30px #ff2200);
+}
+
+.warning-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 8vw, 5rem);
+  font-weight: 800;
+  color: #ff2200;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 0 0 40px rgba(255,34,0,0.8), 0 0 80px rgba(255,34,0,0.4);
+  animation: warningPulse 0.4s ease infinite alternate;
+}
+
+.warning-subtitle {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  color: #ff6600;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 20px rgba(255,102,0,0.8);
+}
+
+#countdown-number {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(5rem, 20vw, 12rem);
+  font-weight: 800;
+  color: #ffaa00;
+  text-shadow: 0 0 60px rgba(255,170,0,0.9), 0 0 120px rgba(255,102,0,0.5);
+  line-height: 1;
+  animation: countPulse 0.9s ease infinite;
+}
+
+@keyframes warningPulse {
+  from { opacity: 0.7; transform: scale(0.97); }
+  to   { opacity: 1;   transform: scale(1.03); }
+}
+
+@keyframes countPulse {
+  0%   { transform: scale(1);    opacity: 1; }
+  50%  { transform: scale(1.15); opacity: 0.8; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+/* Screen shake */
+@keyframes screenShake {
+  0%, 100% { transform: translate(0,0) rotate(0deg); }
+  10%  { transform: translate(-6px,3px) rotate(-0.5deg); }
+  20%  { transform: translate(6px,-3px) rotate(0.5deg); }
+  30%  { transform: translate(-4px,6px) rotate(-0.3deg); }
+  40%  { transform: translate(4px,-2px) rotate(0.3deg); }
+  50%  { transform: translate(-3px,4px) rotate(-0.2deg); }
+  60%  { transform: translate(3px,-4px) rotate(0.2deg); }
+  70%  { transform: translate(-2px,2px) rotate(-0.1deg); }
+  80%  { transform: translate(2px,-2px) rotate(0.1deg); }
+  90%  { transform: translate(-1px,1px) rotate(0deg); }
+}
+
+.shake { animation: screenShake 0.5s ease both; }
+
+/* Red flash effect */
+.lava-flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,34,0,0.4);
+  z-index: 8999;
+  pointer-events: none;
+  animation: flashOut 0.3s ease forwards;
+}
+
+@keyframes flashOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ============================================================
+   GRACE PERIOD OVERLAY
+   ============================================================ */
+#grace-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  background: rgba(0,0,0,0.75);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+#grace-overlay.active {
+  display: flex;
+}
+
+.grace-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight: 800;
+  color: var(--safe-green);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 0 0 30px rgba(0,255,136,0.7);
+  animation: warningPulse 0.6s ease infinite alternate;
+}
+
+.grace-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: rgba(240,236,228,0.75);
+  text-align: center;
+  font-weight: 400;
+}
+
+#grace-countdown {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(4rem, 15vw, 9rem);
+  font-weight: 800;
+  color: var(--safe-green);
+  line-height: 1;
+  text-shadow: 0 0 50px rgba(0,255,136,0.8), 0 0 100px rgba(0,255,136,0.4);
+  animation: countPulse 0.9s ease infinite;
+}
+
+.grace-hint {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--lava-yellow);
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  animation: warningPulse 0.8s ease infinite alternate;
+}
+
+/* ============================================================
+   GAME SCREEN
+   ============================================================ */
+#game-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--dark-bg);
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+}
+
+#game-screen.active {
+  display: flex;
+}
+
+/* GAME HEADER */
+#game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+  background: rgba(17,17,17,0.95);
+  border-bottom: 1px solid rgba(255,102,0,0.2);
+  flex-shrink: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hud-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hud-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.hud-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.hud-value.score-val { color: var(--combo-gold); }
+.hud-value.combo-val { color: var(--lava-orange); }
+.hud-value.height-val { color: var(--safe-green); }
+
+#category-badge {
+  background: linear-gradient(135deg, rgba(255,102,0,0.2), rgba(255,34,0,0.2));
+  border: 1px solid rgba(255,102,0,0.4);
+  color: var(--lava-orange);
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#difficulty-badge {
+  padding: 0.35rem 0.8rem;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.diff-easy   { background: rgba(0,255,136,0.15); border: 1px solid rgba(0,255,136,0.4); color: #00ff88; }
+.diff-medium { background: rgba(255,170,0,0.15);  border: 1px solid rgba(255,170,0,0.4);  color: #ffaa00; }
+.diff-hard   { background: rgba(255,34,0,0.15);   border: 1px solid rgba(255,34,0,0.4);   color: #ff2200; }
+
+.hud-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hud-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text-primary);
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.hud-btn:hover { background: rgba(255,255,255,0.1); }
+.hud-btn.danger { border-color: rgba(255,102,0,0.4); color: var(--lava-orange); }
+.hud-btn.danger:hover { background: rgba(255,102,0,0.15); }
+
+/* PROGRESS BAR */
+#progress-bar-container {
+  flex-shrink: 0;
+  padding: 0 1.5rem 0.5rem;
+  background: rgba(17,17,17,0.95);
+}
+
+#progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+#progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lava-orange), var(--lava-yellow));
+  border-radius: 100px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px rgba(255,102,0,0.6);
+}
+
+#progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+#progress-labels span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+/* GAME ARENA */
+#game-arena {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* TOWER CANVAS */
+#tower-canvas-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a0a12 0%, #0a0a0a 60%, #0d0300 100%);
+}
+
+/* Sky atmosphere */
+#tower-canvas-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 30% at 50% 0%, rgba(0,30,60,0.4), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#tower-area {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 0;
+  z-index: 2;
+}
+
+/* TARGET LINE */
+#target-line {
+  position: absolute;
+  left: 0; right: 0;
+  border-top: 2px dashed rgba(0,255,136,0.5);
+  z-index: 10;
+  pointer-events: none;
+  transition: bottom 0.5s ease;
+}
+
+#target-line::before {
+  content: '🏁 TARGET';
+  position: absolute;
+  right: 12px;
+  top: -18px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--safe-green);
+  letter-spacing: 0.08em;
+}
+
+/* PLAYER */
+#player {
+  position: absolute;
+  width: 36px;
+  height: 48px;
+  z-index: 20;
+  transition: bottom 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#player-body {
+  width: 28px;
+  height: 36px;
+  background: linear-gradient(180deg, var(--player-color), #0088cc);
+  border-radius: 8px 8px 4px 4px;
+  position: relative;
+  box-shadow: 0 0 15px rgba(0,212,255,0.5);
+}
+
+#player-head {
+  width: 22px;
+  height: 22px;
+  background: #f5d5b0;
+  border-radius: 50%;
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px rgba(0,212,255,0.3);
+}
+
+#player-head::before {
+  content: '';
+  position: absolute;
+  top: 2px; left: 5px;
+  width: 4px; height: 4px;
+  background: #1a1a1a;
+  border-radius: 50%;
+  box-shadow: 6px 0 0 #1a1a1a;
+}
+
+#player-legs {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.player-leg {
+  width: 8px;
+  height: 10px;
+  background: linear-gradient(180deg, #0066aa, #004488);
+  border-radius: 0 0 4px 4px;
+  animation: walkAnim 0.4s ease infinite alternate;
+}
+
+.player-leg:last-child {
+  animation-delay: 0.2s;
+}
+
+@keyframes walkAnim {
+  from { transform: skewX(-8deg); }
+  to   { transform: skewX(8deg); }
+}
+
+.player-on-lava {
+  animation: burnAnim 0.2s ease infinite;
+}
+
+@keyframes burnAnim {
+  0%, 100% { transform: translateX(0) rotate(0deg); filter: hue-rotate(0deg); }
+  25%  { transform: translateX(-3px) rotate(-5deg); filter: hue-rotate(20deg); }
+  75%  { transform: translateX(3px)  rotate(5deg);  filter: hue-rotate(-20deg); }
+}
+
+/* TOWER BLOCKS */
+#tower-blocks {
+  position: absolute;
+  bottom: 0;
+  width: 120px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  z-index: 15;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tower-block {
+  width: 110px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1px;
+  animation: blockDrop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  border: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+
+@keyframes blockDrop {
+  from { transform: translateY(-60px) scaleX(0.5); opacity: 0; }
+  to   { transform: translateY(0)    scaleX(1);   opacity: 1; }
+}
+
+.tower-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  background: rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+
+.tower-block::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+.block-stone  { background: linear-gradient(180deg, #6b7280, #4b5563); }
+.block-wood   { background: linear-gradient(180deg, #92400e, #78350f); }
+.block-metal  { background: linear-gradient(180deg, #475569, #334155); }
+.block-gold   { background: linear-gradient(180deg, #d97706, #b45309); }
+.block-crystal{ background: linear-gradient(180deg, #0891b2, #0e7490); }
+
+/* LAVA */
+#lava-container {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+#lava-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.lava-wave-svg {
+  display: block;
+  width: 100%;
+}
+
+#lava-body {
+  background: linear-gradient(
+    180deg,
+    #ff4400 0%,
+    #ff2200 20%,
+    #cc1100 50%,
+    #880800 100%
+  );
+  position: relative;
+  min-height: 20px;
+}
+
+#lava-glow-overlay {
+  position: absolute;
+  top: -30px; left: 0; right: 0;
+  height: 60px;
+  background: linear-gradient(180deg, transparent, rgba(255,68,0,0.3));
+  pointer-events: none;
+  z-index: 26;
+}
+
+/* Sparks */
+.lava-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--lava-yellow);
+  border-radius: 50%;
+  z-index: 27;
+  pointer-events: none;
+  box-shadow: 0 0 6px var(--lava-yellow);
+  animation: sparkFloat linear both;
+}
+
+@keyframes sparkFloat {
+  0%   { transform: translate(0,0) scale(1);   opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(0); opacity: 0; }
+}
+
+/* SIDE PANEL */
+#side-panel {
+  width: 280px;
+  background: rgba(17,17,17,0.98);
+  border-left: 1px solid rgba(255,102,0,0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  #side-panel { width: 100%; border-left: none; border-top: 1px solid rgba(255,102,0,0.15); max-height: 260px; }
+  #game-arena { flex-direction: column; }
+}
+
+/* INPUT AREA */
+#input-section {
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(255,102,0,0.12);
+  flex-shrink: 0;
+}
+
+#input-section h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lava-orange);
+  margin-bottom: 0.75rem;
+}
+
+#word-input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#word-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,102,0,0.3);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#word-input:focus {
+  border-color: var(--lava-orange);
+  box-shadow: 0 0 12px rgba(255,102,0,0.25);
+}
+
+#word-input.input-correct {
+  border-color: var(--safe-green);
+  box-shadow: 0 0 12px rgba(0,255,136,0.3);
+  animation: inputCorrect 0.4s ease;
+}
+
+#word-input.input-wrong {
+  border-color: #ff2200;
+  box-shadow: 0 0 12px rgba(255,34,0,0.3);
+  animation: inputWrong 0.4s ease;
+}
+
+@keyframes inputCorrect {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes inputWrong {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+#submit-btn {
+  background: linear-gradient(135deg, var(--lava-orange), var(--lava-red));
+  border: none;
+  color: white;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 15px rgba(255,102,0,0.35);
+  white-space: nowrap;
+}
+
+#submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,102,0,0.5);
+}
+
+#submit-btn:active { transform: translateY(0); }
+
+/* FEEDBACK */
+#feedback-area {
+  min-height: 28px;
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#feedback-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.feedback-correct { color: var(--safe-green); }
+.feedback-wrong   { color: var(--lava-red); }
+.feedback-dup     { color: var(--lava-yellow); }
+
+#combo-display {
+  display: none;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--combo-gold);
+  padding: 0.2rem 0.6rem;
+  background: rgba(255,215,0,0.12);
+  border-radius: 6px;
+  border: 1px solid rgba(255,215,0,0.3);
+  animation: comboPop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes comboPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* WORDS LIST */
+#words-section {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.8rem 1.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,102,0,0.3) transparent;
+}
+
+#words-section h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+  position: sticky;
+  top: 0;
+  background: rgba(17,17,17,0.98);
+  padding: 0.3rem 0;
+}
+
+#words-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.word-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(0,255,136,0.06);
+  border: 1px solid rgba(0,255,136,0.15);
+  border-radius: 8px;
+  animation: chipAppear 0.3s ease both;
+}
+
+@keyframes chipAppear {
+  from { transform: translateX(20px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.word-chip-icon { font-size: 0.85rem; }
+
+.word-chip-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--safe-green);
+  text-transform: capitalize;
+}
+
+.word-chip-pts {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--combo-gold);
+  opacity: 0.8;
+}
+
+/* LAVA HEIGHT BAR */
+#lava-meter {
+  padding: 0.8rem 1.2rem;
+  border-top: 1px solid rgba(255,102,0,0.12);
+  flex-shrink: 0;
+}
+
+#lava-meter-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lava-red);
+  margin-bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+#lava-meter-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+#lava-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #cc1100, #ff4400, #ff6600);
+  border-radius: 100px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 8px rgba(255,68,0,0.6);
+}
+
+/* ============================================================
+   OVERLAY SCREENS (Victory / Defeat)
+   ============================================================ */
+.game-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0,0,0,0.92);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.game-overlay.active { display: flex; }
+
+/* Fireworks canvas */
+#fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 499;
+  pointer-events: none;
+}
+
+/* Overlay cards */
+.overlay-card {
+  background: rgba(24,24,24,0.98);
+  border-radius: 20px;
+  padding: 2.5rem;
+  max-width: 480px;
+  width: 100%;
+  border: 1px solid rgba(255,102,0,0.25);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(255,102,0,0.1);
+}
+
+.overlay-emoji {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  animation: emojiPop 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes emojiPop {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+.overlay-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.overlay-title.win  { color: var(--safe-green); text-shadow: 0 0 30px rgba(0,255,136,0.4); }
+.overlay-title.lose { color: var(--lava-red);   text-shadow: 0 0 30px rgba(255,34,0,0.4); }
+
+.overlay-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.overlay-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.overlay-stat {
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.overlay-stat-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.overlay-stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.stat-score  { color: var(--combo-gold); }
+.stat-height { color: var(--safe-green); }
+.stat-words  { color: var(--accent-cool); }
+.stat-high   { color: var(--lava-orange); }
+
+.overlay-btn {
+  width: 100%;
+  padding: 0.9rem 2rem;
+  border-radius: 12px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.overlay-btn.primary {
+  background: linear-gradient(135deg, var(--lava-orange), var(--lava-red));
+  color: white;
+  box-shadow: 0 8px 30px rgba(255,102,0,0.4);
+  margin-bottom: 0.75rem;
+}
+
+.overlay-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(255,102,0,0.5);
+}
+
+.overlay-btn.secondary {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-primary);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.overlay-btn.secondary:hover { background: rgba(255,255,255,0.1); }
+
+/* HIGH SCORE TAG */
+#new-high-score-tag {
+  display: none;
+  background: linear-gradient(135deg, var(--combo-gold), #ff8c00);
+  color: #1a1a1a;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 0.5rem;
+  animation: comboPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+/* DIFFICULTY SELECTOR */
+#difficulty-selector {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(0,0,0,0.96);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+#difficulty-selector.active { display: flex; }
+
+.diff-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.diff-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.diff-options {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.diff-option {
+  background: rgba(24,24,24,0.98);
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 160px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+
+.diff-option:hover {
+  transform: translateY(-4px);
+}
+
+.diff-option[data-diff="easy"]   { border-color: rgba(0,255,136,0.3); }
+.diff-option[data-diff="medium"] { border-color: rgba(255,170,0,0.3); }
+.diff-option[data-diff="hard"]   { border-color: rgba(255,34,0,0.3); }
+
+.diff-option[data-diff="easy"]:hover   { box-shadow: 0 20px 40px rgba(0,255,136,0.15); border-color: var(--safe-green); }
+.diff-option[data-diff="medium"]:hover { box-shadow: 0 20px 40px rgba(255,170,0,0.15); border-color: var(--lava-yellow); }
+.diff-option[data-diff="hard"]:hover   { box-shadow: 0 20px 40px rgba(255,34,0,0.15);  border-color: var(--lava-red); }
+
+.diff-option-icon  { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+.diff-option-name  { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.4rem; }
+.diff-option-desc  { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+/* PAUSE OVERLAY */
+#pause-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: rgba(0,0,0,0.88);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+#pause-overlay.active { display: flex; }
+
+.pause-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+/* FLOATING SCORE POP */
+.score-pop {
+  position: fixed;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--combo-gold);
+  text-shadow: 0 0 10px rgba(255,215,0,0.6);
+  pointer-events: none;
+  z-index: 200;
+  animation: scorePop 0.8s ease forwards;
+}
+
+@keyframes scorePop {
+  0%   { transform: translateY(0) scale(0.5);   opacity: 1; }
+  60%  { transform: translateY(-60px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-100px) scale(1);  opacity: 0; }
+}
+
+/* STAR PARTICLES */
+.star-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 199;
+  animation: starBurst ease forwards;
+}
+
+@keyframes starBurst {
+  0%   { transform: translate(0,0) scale(1);   opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+/* Animations */
+@keyframes fadeSlideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes barGrow {
+  from { transform: scaleX(0); transform-origin: left; }
+  to   { transform: scaleX(1); transform-origin: left; }
+}
+
+/* Floating blocks in BG */
+.float-block {
+  position: absolute;
+  border-radius: 6px;
+  opacity: 0.04;
+  background: #ff6600;
+  animation: floatAnim linear infinite;
+}
+
+@keyframes floatAnim {
+  from { transform: translateY(0) rotate(0deg); }
+  to   { transform: translateY(-100vh) rotate(360deg); }
+}
+
+/* Lava shimmer */
+@keyframes lavaShimmer {
+  0%, 100% { filter: brightness(1); }
+  50%       { filter: brightness(1.15); }
+}
+
+#lava-body { animation: lavaShimmer 1.2s ease infinite; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .lp-nav-links { display: none; }
+  .diff-option { width: 130px; padding: 1.1rem; }
+  .overlay-stats { grid-template-columns: 1fr; }
+  #side-panel { max-height: 220px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LANDING PAGE
+     ============================================================ -->
+<div id="landing-page">
+  <!-- Nav -->
+  <nav class="lp-nav">
+    <div class="lp-logo">Nexa<span>Flow</span></div>
+    <ul class="lp-nav-links">
+      <li><a href="#">Product</a></li>
+      <li><a href="#">Solutions</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#" class="lp-nav-cta">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="lp-hero">
+    <div class="lp-orb lp-orb-1"></div>
+    <div class="lp-orb lp-orb-2"></div>
+
+    <div class="lp-hero-badge">
+      <span>✦</span> Now in Public Beta — 10,000+ teams onboarded
+    </div>
+
+    <h1>Build workflows<br>at the speed of <em>thought</em></h1>
+
+    <p>NexaFlow connects your tools, automations, and teams into one seamless operating layer — no code required.</p>
+
+    <div class="lp-hero-buttons">
+      <button class="btn-primary-lp">Start for free</button>
+      <button class="btn-secondary-lp">Watch demo →</button>
+    </div>
+
+    <div class="lp-hero-visual">
+      <div class="lp-hero-visual-inner">
+        <div class="lp-metric-card">
+          <div class="metric-bar" style="height:80px;background:linear-gradient(180deg,#ff6600,#ff220055);animation-delay:0.1s"></div>
+          <div class="metric-bar" style="height:50px;background:linear-gradient(180deg,#ff660055,transparent);animation-delay:0.2s"></div>
+          <div class="metric-val">98.7%</div>
+          <div class="metric-label">Uptime SLA</div>
+        </div>
+        <div class="lp-metric-card">
+          <div class="metric-bar" style="height:100px;background:linear-gradient(180deg,#00d4ff,#00d4ff44);animation-delay:0.15s"></div>
+          <div class="metric-bar" style="height:40px;background:linear-gradient(180deg,#00d4ff33,transparent);animation-delay:0.25s"></div>
+          <div class="metric-val">4.2ms</div>
+          <div class="metric-label">Avg latency</div>
+        </div>
+        <div class="lp-metric-card">
+          <div class="metric-bar" style="height:60px;background:linear-gradient(180deg,#00ff88,#00ff8844);animation-delay:0.2s"></div>
+          <div class="metric-bar" style="height:90px;background:linear-gradient(180deg,#00ff8833,transparent);animation-delay:0.3s"></div>
+          <div class="metric-val">12.4M</div>
+          <div class="metric-label">Tasks / day</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="lp-features">
+    <div class="lp-section-label">Why NexaFlow</div>
+    <h2 class="lp-section-title">Everything you need to move faster</h2>
+
+    <div class="lp-features-grid">
+      <div class="lp-feature-card">
+        <div class="lp-feature-icon">⚡</div>
+        <h3>Zero-latency automation</h3>
+        <p>Trigger complex workflows in under 5ms. Our edge runtime processes events before your users notice they happened.</p>
+      </div>
+      <div class="lp-feature-card">
+        <div class="lp-feature-icon">🔗</div>
+        <h3>Universal connectors</h3>
+        <p>One-click integrations with 400+ tools. REST, GraphQL, webhooks — if it has an API, NexaFlow can connect to it.</p>
+      </div>
+      <div class="lp-feature-card">
+        <div class="lp-feature-icon">🧠</div>
+        <h3>AI-powered routing</h3>
+        <p>Smart routing learns your team's patterns and automatically optimizes task distribution over time.</p>
+      </div>
+      <div class="lp-feature-card">
+        <div class="lp-feature-icon">🛡️</div>
+        <h3>Enterprise-grade security</h3>
+        <p>SOC2 Type II certified. End-to-end encryption at rest and in transit. SAML SSO included on all plans.</p>
+      </div>
+      <div class="lp-feature-card">
+        <div class="lp-feature-icon">📊</div>
+        <h3>Real-time observability</h3>
+        <p>Drill into every workflow execution with full audit logs, live metrics, and customizable alerting dashboards.</p>
+      </div>
+      <div class="lp-feature-card">
+        <div class="lp-feature-icon">🌐</div>
+        <h3>Global edge network</h3>
+        <p>Deployed across 42 regions. Your workflows run as close to your users and data sources as physically possible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="lp-testimonials">
+    <div class="lp-section-label">Testimonials</div>
+    <h2 class="lp-section-title">Loved by teams worldwide</h2>
+
+    <div class="lp-testimonials-grid">
+      <div class="lp-testimonial-card">
+        <div class="lp-testimonial-stars">★★★★★</div>
+        <p>"NexaFlow cut our deployment pipeline by 60%. What used to take three engineers now runs entirely automatically. It's genuinely transformative."</p>
+        <div class="lp-testimonial-author">
+          <div class="lp-avatar" style="background:linear-gradient(135deg,#ff6600,#ff2200)">SL</div>
+          <div class="lp-testimonial-author-info">
+            <strong>Sarah Linden</strong>
+            <span>VP Engineering, Cortex AI</span>
+          </div>
+        </div>
+      </div>
+      <div class="lp-testimonial-card">
+        <div class="lp-testimonial-stars">★★★★★</div>
+        <p>"The observability alone is worth it. We caught three critical workflow failures before customers noticed. I sleep better now, honestly."</p>
+        <div class="lp-testimonial-author">
+          <div class="lp-avatar" style="background:linear-gradient(135deg,#00d4ff,#0066cc)">MR</div>
+          <div class="lp-testimonial-author-info">
+            <strong>Marcus Reyes</strong>
+            <span>CTO, Stackform Inc.</span>
+          </div>
+        </div>
+      </div>
+      <div class="lp-testimonial-card">
+        <div class="lp-testimonial-stars">★★★★★</div>
+        <p>"Onboarded the entire 80-person ops team in two days. Zero engineers needed. The no-code editor is the most intuitive I've used in 15 years."</p>
+        <div class="lp-testimonial-author">
+          <div class="lp-avatar" style="background:linear-gradient(135deg,#00ff88,#00aa55)">JK</div>
+          <div class="lp-testimonial-author-info">
+            <strong>Jenna Kim</strong>
+            <span>Head of Operations, Lumio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="lp-cta">
+    <h2>Ready to move at<br>the speed of thought?</h2>
+    <p>Join 10,000+ teams already building with NexaFlow.</p>
+    <div class="lp-hero-buttons" style="justify-content:center">
+      <button class="btn-primary-lp" style="background:#ff6600">Start free trial</button>
+      <button class="btn-secondary-lp" style="color:#f8f7f4;border-color:rgba(248,247,244,0.2)">Talk to sales →</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     WARNING OVERLAY
+     ============================================================ -->
+<div id="warning-overlay">
+  <div class="warning-stripes"></div>
+  <span class="warning-icon">⚠️</span>
+  <div class="warning-title">WARNING</div>
+  <div class="warning-subtitle">THE FLOOR IS LAVA</div>
+  <div id="countdown-number">5</div>
+</div>
+
+<!-- ============================================================
+     DIFFICULTY SELECTOR
+     ============================================================ -->
+<div id="difficulty-selector">
+  <div class="diff-title">Choose your fate</div>
+  <div class="diff-subtitle">Select a difficulty. The lava doesn't care.</div>
+
+  <div class="diff-options">
+    <div class="diff-option" data-diff="easy">
+      <span class="diff-option-icon">🌱</span>
+      <div class="diff-option-name" style="color:#00ff88">Easy</div>
+      <div class="diff-option-desc">Slow lava. 12 blocks to win. More time to think.</div>
+    </div>
+    <div class="diff-option" data-diff="medium">
+      <span class="diff-option-icon">🔥</span>
+      <div class="diff-option-name" style="color:#ffaa00">Medium</div>
+      <div class="diff-option-desc">Normal speed. 18 blocks. Lava accelerates over time.</div>
+    </div>
+    <div class="diff-option" data-diff="hard">
+      <span class="diff-option-icon">💀</span>
+      <div class="diff-option-name" style="color:#ff2200">Hard</div>
+      <div class="diff-option-desc">Fast lava. 24 blocks. Speed increases rapidly. Good luck.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     GRACE PERIOD OVERLAY
+     ============================================================ -->
+<div id="grace-overlay">
+  <div class="grace-title">GET READY!</div>
+  <div class="grace-subtitle">Lava rises in...</div>
+  <div id="grace-countdown">4</div>
+  <div class="grace-hint">⌨️ Start typing now — build your head start!</div>
+</div>
+
+<!-- ============================================================
+     GAME SCREEN
+     ============================================================ -->
+<div id="game-screen">
+
+  <!-- HUD Header -->
+  <div id="game-header">
+    <div style="display:flex;align-items:center;gap:0.75rem">
+      <div id="category-badge">Category</div>
+      <div id="difficulty-badge" class="diff-medium">Medium</div>
+    </div>
+    <div style="display:flex;gap:1.5rem;align-items:center">
+      <div class="hud-block">
+        <div class="hud-label">Score</div>
+        <div class="hud-value score-val" id="hud-score">0</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">Combo</div>
+        <div class="hud-value combo-val" id="hud-combo">×1</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">Height</div>
+        <div class="hud-value height-val" id="hud-height">0</div>
+      </div>
+    </div>
+    <div class="hud-buttons">
+      <button class="hud-btn" id="btn-pause">⏸ Pause</button>
+      <button class="hud-btn danger" id="btn-restart-hud">↺ Restart</button>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div id="progress-bar-container">
+    <div id="progress-track">
+      <div id="progress-fill" style="width:0%"></div>
+    </div>
+    <div id="progress-labels">
+      <span>Ground</span>
+      <span id="progress-label-mid"></span>
+      <span>Target 🏁</span>
+    </div>
+  </div>
+
+  <!-- Arena -->
+  <div id="game-arena">
+
+    <!-- Tower + Lava Canvas -->
+    <div id="tower-canvas-container">
+      <div id="tower-area">
+        <div id="target-line"></div>
+        <div id="tower-blocks"></div>
+        <div id="player">
+          <div id="player-head"></div>
+          <div id="player-body"></div>
+          <div id="player-legs">
+            <div class="player-leg"></div>
+            <div class="player-leg"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lava -->
+      <div id="lava-container">
+        <div id="lava-glow-overlay"></div>
+        <div id="lava-surface">
+          <svg class="lava-wave-svg" id="lava-wave-svg" height="40" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff6600"/>
+                <stop offset="100%" stop-color="#ff2200"/>
+              </linearGradient>
+            </defs>
+            <path id="wave-path" d="" fill="url(#waveGrad)"/>
+          </svg>
+        </div>
+        <div id="lava-body"></div>
+      </div>
+    </div>
+
+    <!-- Side Panel -->
+    <div id="side-panel">
+
+      <!-- Input -->
+      <div id="input-section">
+        <h3>🧱 Type a word</h3>
+        <div id="word-input-wrapper">
+          <input type="text" id="word-input" placeholder="Enter word..." autocomplete="off" autocorrect="off" spellcheck="false" maxlength="30">
+          <button id="submit-btn">→</button>
+        </div>
+        <div id="feedback-area">
+          <span id="feedback-text"></span>
+          <span id="combo-display"></span>
+        </div>
+      </div>
+
+      <!-- Words list -->
+      <div id="words-section">
+        <h3 id="words-count-label">✓ Correct Words (0)</h3>
+        <div id="words-list"></div>
+      </div>
+
+      <!-- Lava meter -->
+      <div id="lava-meter">
+        <div id="lava-meter-label">
+          <span>🌋 Lava Level</span>
+          <span id="lava-pct-text">0%</span>
+        </div>
+        <div id="lava-meter-track">
+          <div id="lava-meter-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAUSE OVERLAY
+     ============================================================ -->
+<div id="pause-overlay">
+  <div class="pause-title">⏸ PAUSED</div>
+  <p style="color:var(--text-muted)">The lava is waiting... for now.</p>
+  <button class="overlay-btn primary" id="btn-resume" style="max-width:240px;margin-top:1rem">▶ Resume</button>
+  <button class="overlay-btn secondary" id="btn-restart-pause" style="max-width:240px">↺ Restart</button>
+</div>
+
+<!-- ============================================================
+     VICTORY OVERLAY
+     ============================================================ -->
+<canvas id="fireworks-canvas"></canvas>
+<div id="victory-overlay" class="game-overlay">
+  <div class="overlay-card">
+    <span class="overlay-emoji">🏆</span>
+    <div id="new-high-score-tag">🌟 NEW HIGH SCORE!</div>
+    <div class="overlay-title win">YOU SURVIVED!</div>
+    <div class="overlay-subtitle">The tower held. The lava lost. Legendary.</div>
+    <div class="overlay-stats">
+      <div class="overlay-stat">
+        <div class="overlay-stat-label">Final Score</div>
+        <div class="overlay-stat-val stat-score" id="win-score">0</div>
+      </div>
+      <div class="overlay-stat">
+        <div class="overlay-stat-label">Tower Height</div>
+        <div class="overlay-stat-val stat-height" id="win-height">0</div>
+      </div>
+      <div class="overlay-stat">
+        <div class="overlay-stat-label">Correct Words</div>
+        <div class="overlay-stat-val stat-words" id="win-words">0</div>
+      </div>
+      <div class="overlay-stat">
+        <div class="overlay-stat-label">High Score</div>
+        <div class="overlay-stat-val stat-high" id="win-highscore">0</div>
+      </div>
+    </div>
+    <button class="overlay-btn primary" id="btn-play-again-win">🔥 Play Again</button>
+    <button class="overlay-btn secondary" id="btn-new-category">🎲 New Category</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     DEFEAT OVERLAY
+     ============================================================ -->
+<div id="defeat-overlay" class="game-overlay">
+  <div class="overlay-card">
+    <span class="overlay-emoji">🌋</span>
+    <div class="overlay-title lose">CONSUMED BY LAVA</div>
+    <div class="overlay-subtitle" id="defeat-category-msg">The lava claimed you.</div>
+    <div class="overlay-stats">
+      <div class="overlay-stat">
+        <div class="overlay-stat-label">Final Score</div>
+        <div class="overlay-stat-val stat-score" id="lose-score">0</div>
+      </div>
+      <div class="overlay-stat">
+        <div class="overlay-stat-label">Tower Height</div>
+        <div class="overlay-stat-val stat-height" id="lose-height">0</div>
+      </div>
+      <div class="overlay-stat">
+        <div class="overlay-stat-label">Correct Words</div>
+        <div class="overlay-stat-val stat-words" id="lose-words">0</div>
+      </div>
+      <div class="overlay-stat">
+        <div class="overlay-stat-label">High Score</div>
+        <div class="overlay-stat-val stat-high" id="lose-highscore">0</div>
+      </div>
+    </div>
+    <button class="overlay-btn primary" id="btn-restart-defeat">🔥 Try Again</button>
+    <button class="overlay-btn secondary" id="btn-change-diff">⚙ Change Difficulty</button>
+  </div>
+</div>
+
+<script>
+/* =============================================================
+   GAME DATA — 10+ categories, 25+ words each
+   ============================================================= */
+const CATEGORIES = {
+  Animals: [
+    'lion','tiger','elephant','giraffe','zebra','dolphin','penguin','kangaroo',
+    'cheetah','gorilla','crocodile','flamingo','panda','jaguar','chimpanzee',
+    'rhinoceros','hippopotamus','wolverine','armadillo','chameleon','platypus',
+    'orangutan','hamster','koala','octopus','parrot','falcon','cobra','manta','bison'
+  ],
+  Countries: [
+    'brazil','canada','germany','japan','australia','argentina','mexico','france',
+    'nigeria','sweden','indonesia','portugal','turkey','colombia','vietnam',
+    'thailand','ukraine','pakistan','bangladesh','algeria','egypt','kenya',
+    'ethiopia','morocco','ghana','peru','chile','ecuador','cuba','nepal'
+  ],
+  Fruits: [
+    'apple','banana','mango','pineapple','strawberry','blueberry','watermelon',
+    'peach','plum','cherry','kiwi','papaya','guava','lemon','lime','orange',
+    'grapefruit','pomegranate','apricot','fig','coconut','lychee','dragonfruit',
+    'passion','tangerine','cranberry','raspberry','blackberry','avocado','melon'
+  ],
+  Sports: [
+    'soccer','basketball','tennis','swimming','volleyball','baseball','hockey',
+    'cricket','rugby','boxing','wrestling','cycling','skiing','surfing',
+    'gymnastics','archery','fencing','rowing','judo','karate','taekwondo',
+    'badminton','squash','polo','golf','lacrosse','handball','triathlon',
+    'weightlifting','snowboarding'
+  ],
+  Foods: [
+    'pizza','sushi','tacos','ramen','pasta','burger','curry','sandwich',
+    'pancakes','waffles','lasagna','steak','burrito','paella','falafel',
+    'dumplings','pho','kebab','risotto','hummus','croissant','tiramisu',
+    'cheesecake','brownie','cookie','muffin','pretzel','nachos','gumbo','fondue'
+  ],
+  Colors: [
+    'red','blue','green','yellow','purple','orange','pink','brown','black',
+    'white','cyan','magenta','indigo','violet','turquoise','crimson','scarlet',
+    'ivory','emerald','sapphire','amber','coral','lavender','maroon','navy',
+    'olive','salmon','teal','beige','charcoal'
+  ],
+  Jobs: [
+    'doctor','engineer','teacher','pilot','lawyer','chef','architect',
+    'plumber','firefighter','astronaut','journalist','scientist','programmer',
+    'nurse','dentist','pharmacist','mechanic','electrician','designer',
+    'accountant','veterinarian','therapist','economist','geologist','carpenter',
+    'photographer','sculptor','dancer','biologist','chemist'
+  ],
+  Vehicles: [
+    'car','truck','motorcycle','bicycle','helicopter','submarine','spaceship',
+    'yacht','skateboard','hovercraft','trolleybus','ambulance','bulldozer',
+    'tractor','limousine','kayak','catamaran','glider','blimp','rocket',
+    'ferry','monorail','gondola','rickshaw','scooter','snowmobile','jetski',
+    'wagon','zeppelin','buggy'
+  ],
+  Movies: [
+    'inception','interstellar','gladiator','avatar','titanic','jaws','alien',
+    'frozen','coco','memento','up','grease','casablanca','psycho','vertigo',
+    'metropolis','rocky','scarface','goodfellas','parasite','joker','dunkirk',
+    'arrival','gravity','passengers','annihilation','nomadland','moonlight',
+    'us','tenet'
+  ],
+  Superheroes: [
+    'superman','batman','spiderman','ironman','thor','hulk','wolverine',
+    'aquaman','flash','wonder','cyborg','deadpool','daredevil','punisher',
+    'gambit','rogue','cyclops','magneto','storm','nightcrawler','mystique',
+    'antman','wasp','hawkeye','vision','scarlet','panther','captain','doctor',
+    'shazam'
+  ],
+  Elements: [
+    'hydrogen','helium','lithium','carbon','nitrogen','oxygen','fluorine',
+    'sodium','magnesium','aluminium','silicon','sulfur','chlorine','potassium',
+    'calcium','iron','copper','zinc','silver','gold','platinum','mercury',
+    'lead','uranium','neon','argon','krypton','xenon','radon','cesium'
+  ],
+  Planets: [
+    'mercury','venus','earth','mars','jupiter','saturn','uranus','neptune',
+    'pluto','ceres','eris','makemake','haumea','sedna','ganymede','titan',
+    'europa','callisto','io','triton','charon','oberon','titania','ariel',
+    'umbriel','miranda','enceladus','dione','rhea','tethys'
+  ]
+};
+
+/* =============================================================
+   SCORE MANAGER
+   ============================================================= */
+class ScoreManager {
+  constructor() {
+    this.score = 0;
+    this.combo = 1;
+    this.comboTimer = null;
+    this.comboTimeout = 5000;
+    this.basePoints = 100;
+    this.highScoreKey = 'lava_highscore';
+  }
+
+  reset() {
+    this.score = 0;
+    this.combo = 1;
+    if (this.comboTimer) clearTimeout(this.comboTimer);
+  }
+
+  addWord(wordLength) {
+    const pts = Math.round((this.basePoints + (wordLength - 3) * 10) * this.combo);
+    this.score += pts;
+    this.combo = Math.min(this.combo + 0.5, 8);
+    this._resetComboTimer();
+    return pts;
+  }
+
+  _resetComboTimer() {
+    if (this.comboTimer) clearTimeout(this.comboTimer);
+    this.comboTimer = setTimeout(() => {
+      this.combo = 1;
+      UIManager.updateCombo(1);
+    }, this.comboTimeout);
+  }
+
+  getHighScore() {
+    return parseInt(localStorage.getItem(this.highScoreKey) || '0');
+  }
+
+  checkHighScore() {
+    const hs = this.getHighScore();
+    if (this.score > hs) {
+      localStorage.setItem(this.highScoreKey, String(this.score));
+      return true;
+    }
+    return false;
+  }
+}
+
+/* =============================================================
+   CATEGORY ENGINE
+   ============================================================= */
+class CategoryEngine {
+  constructor() {
+    this.currentCategory = '';
+    this.wordList = [];
+  }
+
+  pickRandom() {
+    const keys = Object.keys(CATEGORIES);
+    this.currentCategory = keys[Math.floor(Math.random() * keys.length)];
+    this.wordList = CATEGORIES[this.currentCategory].map(w => w.toLowerCase());
+    return this.currentCategory;
+  }
+
+  pick(name) {
+    if (CATEGORIES[name]) {
+      this.currentCategory = name;
+      this.wordList = CATEGORIES[name].map(w => w.toLowerCase());
+    }
+    return this.currentCategory;
+  }
+}
+
+/* =============================================================
+   WORD VALIDATOR
+   ============================================================= */
+class WordValidator {
+  constructor() {
+    this.usedWords = new Set();
+  }
+
+  reset() {
+    this.usedWords.clear();
+  }
+
+  validate(input, wordList) {
+    const word = input.trim().toLowerCase();
+    if (!word) return { valid: false, reason: 'empty' };
+    if (this.usedWords.has(word)) return { valid: false, reason: 'duplicate' };
+    if (!wordList.includes(word)) return { valid: false, reason: 'invalid' };
+    this.usedWords.add(word);
+    return { valid: true };
+  }
+}
+
+/* =============================================================
+   TOWER BUILDER
+   ============================================================= */
+class TowerBuilder {
+  constructor() {
+    this.blocks = [];
+    this.blockHeight = 32;
+    this.blockTypes = ['block-stone','block-wood','block-metal','block-gold','block-crystal'];
+  }
+
+  reset() {
+    this.blocks = [];
+    document.getElementById('tower-blocks').innerHTML = '';
+  }
+
+  addBlock(word) {
+    const container = document.getElementById('tower-blocks');
+    const blockType = this.blockTypes[this.blocks.length % this.blockTypes.length];
+    const block = document.createElement('div');
+    block.className = `tower-block ${blockType}`;
+    block.textContent = word.toUpperCase();
+    container.appendChild(block);
+    this.blocks.push(word);
+    return this.blocks.length;
+  }
+
+  getHeightPx() {
+    return this.blocks.length * (this.blockHeight + 1);
+  }
+
+  getBlockCount() {
+    return this.blocks.length;
+  }
+}
+
+/* =============================================================
+   LAVA ENGINE
+   ============================================================= */
+class LavaEngine {
+  constructor() {
+    this.heightPx = 0;
+    this.speed = 0;
+    this.lastTime = 0;
+    this.waveOffset = 0;
+    this.sparks = [];
+    this.running = false;
+    this.animId = null;
+    this.containerHeight = 0;
+  }
+
+  setDifficulty(diff) {
+    switch(diff) {
+      case 'easy':   this.speed = 4;  break;
+      case 'medium': this.speed = 8;  break;
+      case 'hard':   this.speed = 14; break;
+    }
+    this.baseSpeed = this.speed;
+  }
+
+  reset() {
+    this.heightPx = 0;
+    this.waveOffset = 0;
+    this.sparks = [];
+    this.running = false;
+    if (this.animId) cancelAnimationFrame(this.animId);
+    this._renderLava();
+  }
+
+  start() {
+    this.running = true;
+    this.lastTime = performance.now();
+    this._loop(this.lastTime);
+  }
+
+  pause() { this.running = false; if (this.animId) cancelAnimationFrame(this.animId); }
+
+  resume() {
+    this.running = true;
+    this.lastTime = performance.now();
+    this._loop(this.lastTime);
+  }
+
+  _loop(now) {
+    if (!this.running) return;
+    const dt = (now - this.lastTime) / 1000;
+    this.lastTime = now;
+
+    this.speed = Math.min(this.baseSpeed * 3, this.speed + dt * (this.baseSpeed * 0.02));
+
+    this.heightPx += this.speed * dt;
+    this.waveOffset += dt * 60;
+
+    this.containerHeight = document.getElementById('tower-canvas-container').clientHeight;
+    if (this.heightPx > this.containerHeight) this.heightPx = this.containerHeight;
+
+    this._spawnSpark();
+    this._updateSparks(dt);
+    this._renderLava();
+
+    this.animId = requestAnimationFrame(t => this._loop(t));
+  }
+
+  _spawnSpark() {
+    if (Math.random() > 0.12) return;
+    const containerW = document.getElementById('tower-canvas-container').clientWidth;
+    this.sparks.push({
+      x: Math.random() * containerW,
+      y: this.containerHeight - this.heightPx - 5,
+      sx: (Math.random() - 0.5) * 60,
+      sy: -(Math.random() * 80 + 30),
+      life: 1,
+      decay: Math.random() * 1.5 + 0.8,
+      size: Math.random() * 4 + 2
+    });
+  }
+
+  _updateSparks(dt) {
+    this.sparks = this.sparks.filter(s => {
+      s.x += s.sx * dt;
+      s.y += s.sy * dt;
+      s.sy += 120 * dt;
+      s.life -= s.decay * dt;
+      return s.life > 0;
+    });
+  }
+
+  _renderLava() {
+    const container = document.getElementById('lava-container');
+    const lavaBody = document.getElementById('lava-body');
+    const svg      = document.getElementById('lava-wave-svg');
+    const path     = document.getElementById('wave-path');
+
+    const containerH = this.containerHeight || 400;
+    const containerW = document.getElementById('tower-canvas-container').clientWidth || 400;
+
+    container.style.height = `${this.heightPx + 40}px`;
+    container.style.bottom = '0';
+
+    const w = containerW;
+    const waveH = 40;
+    const amp = 8;
+    const freq = 0.015;
+    let d = `M 0 ${waveH}`;
+
+    for (let x = 0; x <= w; x += 4) {
+      const y = Math.sin((x * freq) + this.waveOffset * 0.04) * amp
+              + Math.sin((x * freq * 1.7) + this.waveOffset * 0.07) * (amp * 0.5)
+              + (waveH * 0.3);
+      d += ` L ${x} ${y}`;
+    }
+    d += ` L ${w} ${waveH} L 0 ${waveH} Z`;
+    path.setAttribute('d', d);
+
+    svg.setAttribute('viewBox', `0 0 ${w} ${waveH}`);
+    svg.style.width = '100%';
+
+    lavaBody.style.height = `${Math.max(0, this.heightPx - 10)}px`;
+
+    const existingSparkEls = document.querySelectorAll('.lava-spark');
+    existingSparkEls.forEach(el => el.remove());
+
+    this.sparks.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'lava-spark';
+      el.style.cssText = `
+        left:${s.x}px;
+        top:${s.y}px;
+        width:${s.size}px;
+        height:${s.size}px;
+        opacity:${s.life};
+        position:absolute;
+      `;
+      document.getElementById('tower-canvas-container').appendChild(el);
+    });
+  }
+
+  getTopPx() {
+    return this.heightPx;
+  }
+}
+
+/* =============================================================
+   COLLISION DETECTOR
+   ============================================================= */
+class CollisionDetector {
+  check(lavaHeightPx, playerBottomPx) {
+    return lavaHeightPx >= playerBottomPx - 4;
+  }
+
+  checkVictory(towerHeightPx, targetHeightPx) {
+    return towerHeightPx >= targetHeightPx;
+  }
+}
+
+/* =============================================================
+   COUNTDOWN MANAGER
+   ============================================================= */
+class CountdownManager {
+  countdown(from, onTick, onDone) {
+    let n = from;
+    onTick(n);
+    const interval = setInterval(() => {
+      n--;
+      if (n <= 0) {
+        clearInterval(interval);
+        onDone();
+      } else {
+        onTick(n);
+      }
+    }, 1000);
+  }
+}
+
+/* =============================================================
+   UI MANAGER (static helper)
+   ============================================================= */
+const UIManager = {
+  updateScore(score) {
+    document.getElementById('hud-score').textContent = score.toLocaleString();
+  },
+  updateCombo(combo) {
+    const el = document.getElementById('hud-combo');
+    el.textContent = `×${combo.toFixed(1).replace('.0','')}`;
+    if (combo > 1) {
+      el.style.color = 'var(--combo-gold)';
+      el.style.textShadow = '0 0 10px rgba(255,215,0,0.6)';
+    } else {
+      el.style.color = 'var(--lava-orange)';
+      el.style.textShadow = 'none';
+    }
+  },
+  updateHeight(count, target) {
+    document.getElementById('hud-height').textContent = `${count}/${target}`;
+    const pct = Math.min(100, (count / target) * 100);
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+    document.getElementById('progress-label-mid').textContent = `${Math.round(pct)}%`;
+  },
+  updateLavaMeter(lavaH, arenaH) {
+    const pct = Math.min(100, (lavaH / arenaH) * 100);
+    document.getElementById('lava-meter-fill').style.width = `${pct}%`;
+    document.getElementById('lava-pct-text').textContent = `${Math.round(pct)}%`;
+  },
+  setFeedback(msg, type) {
+    const el = document.getElementById('feedback-text');
+    el.textContent = msg;
+    el.className = `feedback-${type}`;
+    clearTimeout(this._fbTimer);
+    this._fbTimer = setTimeout(() => { el.textContent = ''; }, 2000);
+  },
+  showComboFlash(combo) {
+    const el = document.getElementById('combo-display');
+    if (combo > 1) {
+      el.style.display = 'inline-block';
+      el.textContent = `🔥 ×${combo.toFixed(1).replace('.0','')} COMBO!`;
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = 'comboPop 0.3s cubic-bezier(0.34,1.56,0.64,1)';
+    } else {
+      el.style.display = 'none';
+    }
+  },
+  addWordChip(word, points) {
+    const list = document.getElementById('words-list');
+    const chip = document.createElement('div');
+    chip.className = 'word-chip';
+    chip.innerHTML = `
+      <span class="word-chip-icon">✓</span>
+      <span class="word-chip-text">${word}</span>
+      <span class="word-chip-pts">+${points}</span>
+    `;
+    list.insertBefore(chip, list.firstChild);
+    const count = list.children.length;
+    document.getElementById('words-count-label').textContent = `✓ Correct Words (${count})`;
+  },
+  clearWords() {
+    document.getElementById('words-list').innerHTML = '';
+    document.getElementById('words-count-label').textContent = '✓ Correct Words (0)';
+  },
+  floatingScore(pts, x, y) {
+    const el = document.createElement('div');
+    el.className = 'score-pop';
+    el.textContent = `+${pts}`;
+    el.style.left = `${x}px`;
+    el.style.top  = `${y}px`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 900);
+  },
+  burstStars(x, y) {
+    const colors = ['#ffd700','#ff6600','#00ff88','#00d4ff','#ff2200'];
+    for (let i = 0; i < 8; i++) {
+      const el = document.createElement('div');
+      el.className = 'star-particle';
+      const angle = (i / 8) * Math.PI * 2;
+      const dist = 40 + Math.random() * 40;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+      el.style.cssText = `
+        left:${x}px; top:${y}px;
+        background:${colors[i % colors.length]};
+        --dx:${dx}px; --dy:${dy}px;
+        animation: starBurst ${0.4 + Math.random() * 0.3}s ease forwards;
+      `;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 800);
+    }
+  }
+};
+
+/* =============================================================
+   LANDING PAGE
+   ============================================================= */
+class LandingPage {
+  constructor(onComplete) {
+    this.onComplete = onComplete;
+    this.timer = null;
+  }
+
+  show() {
+    document.getElementById('landing-page').style.display = 'block';
+    this.timer = setTimeout(() => this._trigger(), 7000);
+  }
+
+  hide() {
+    document.getElementById('landing-page').style.opacity = '0';
+    document.getElementById('landing-page').style.transition = 'opacity 0.5s ease';
+    setTimeout(() => {
+      document.getElementById('landing-page').style.display = 'none';
+    }, 500);
+  }
+
+  _trigger() {
+    const flash = document.createElement('div');
+    flash.className = 'lava-flash';
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 400);
+
+    document.body.classList.add('shake');
+    setTimeout(() => document.body.classList.remove('shake'), 500);
+
+    this.hide();
+    this.onComplete();
+  }
+}
+
+/* =============================================================
+   FIREWORKS
+   ============================================================= */
+class Fireworks {
+  constructor() {
+    this.canvas = document.getElementById('fireworks-canvas');
+    this.ctx = this.canvas.getContext('2d');
+    this.particles = [];
+    this.animId = null;
+    this.running = false;
+  }
+
+  start() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+    this.running = true;
+    this._launch();
+    this._loop();
+  }
+
+  stop() {
+    this.running = false;
+    cancelAnimationFrame(this.animId);
+    this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);
+    this.particles = [];
+  }
+
+  _launch() {
+    if (!this.running) return;
+    const x = Math.random() * this.canvas.width;
+    const y = Math.random() * this.canvas.height * 0.6;
+    const colors = ['#ffd700','#ff6600','#00ff88','#00d4ff','#ff2200','#ffffff','#ff88ff'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < 60; i++) {
+      const angle = (i / 60) * Math.PI * 2;
+      const speed = 2 + Math.random() * 4;
+      this.particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.008,
+        color,
+        size: 2 + Math.random() * 3
+      });
+    }
+    setTimeout(() => this._launch(), 400 + Math.random() * 600);
+  }
+
+  _loop() {
+    this.ctx.fillStyle = 'rgba(0,0,0,0.15)';
+    this.ctx.fillRect(0,0,this.canvas.width,this.canvas.height);
+
+    this.particles = this.particles.filter(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.vx *= 0.98;
+      p.life -= p.decay;
+      this.ctx.beginPath();
+      this.ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      this.ctx.fillStyle = p.color;
+      this.ctx.globalAlpha = p.life;
+      this.ctx.fill();
+      this.ctx.globalAlpha = 1;
+      return p.life > 0;
+    });
+
+    if (this.running) this.animId = requestAnimationFrame(() => this._loop());
+  }
+}
+
+/* =============================================================
+   GRACE PERIOD MANAGER
+   ============================================================= */
+class GracePeriodManager {
+  constructor(duration) {
+    this.duration = duration; // seconds
+    this.intervalId = null;
+  }
+
+  run(onTick, onDone) {
+    const overlay = document.getElementById('grace-overlay');
+    overlay.classList.add('active');
+
+    let remaining = this.duration;
+    document.getElementById('grace-countdown').textContent = remaining;
+
+    this.intervalId = setInterval(() => {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(this.intervalId);
+        overlay.classList.remove('active');
+        onDone();
+      } else {
+        document.getElementById('grace-countdown').textContent = remaining;
+        if (onTick) onTick(remaining);
+      }
+    }, 1000);
+  }
+
+  cancel() {
+    if (this.intervalId) clearInterval(this.intervalId);
+    document.getElementById('grace-overlay').classList.remove('active');
+  }
+}
+
+/* =============================================================
+   MAIN GAME CLASS
+   ============================================================= */
+class Game {
+  constructor() {
+    this.scoreManager      = new ScoreManager();
+    this.categoryEngine    = new CategoryEngine();
+    this.wordValidator     = new WordValidator();
+    this.towerBuilder      = new TowerBuilder();
+    this.lavaEngine        = new LavaEngine();
+    this.collisionDetector = new CollisionDetector();
+    this.countdownMgr      = new CountdownManager();
+    this.gracePeriodMgr    = new GracePeriodManager(4); // 4-second grace period
+    this.fireworks         = new Fireworks();
+
+    this.difficulty = 'medium';
+    this.targetBlocks = 18;
+    this.paused = false;
+    this.over = false;
+    this.collisionLoopId = null;
+    this.playerBottom = 0;
+
+    this._bindEvents();
+  }
+
+  _diffConfig() {
+    switch(this.difficulty) {
+      case 'easy':   return { target: 12 };
+      case 'medium': return { target: 18 };
+      case 'hard':   return { target: 24 };
+    }
+    return { target: 18 };
+  }
+
+  _bindEvents() {
+    document.querySelectorAll('.diff-option').forEach(el => {
+      el.addEventListener('click', () => {
+        this.difficulty = el.dataset.diff;
+        this._hideDiffSelector();
+        this._startGame();
+      });
+    });
+
+    document.getElementById('word-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') this._submitWord();
+    });
+    document.getElementById('submit-btn').addEventListener('click', () => this._submitWord());
+
+    document.getElementById('btn-pause').addEventListener('click', () => this._togglePause());
+    document.getElementById('btn-resume').addEventListener('click', () => this._togglePause());
+
+    document.getElementById('btn-restart-hud').addEventListener('click', () => this._confirmRestart());
+    document.getElementById('btn-restart-pause').addEventListener('click', () => {
+      document.getElementById('pause-overlay').classList.remove('active');
+      this._confirmRestart();
+    });
+
+    document.getElementById('btn-play-again-win').addEventListener('click', () => {
+      document.getElementById('victory-overlay').classList.remove('active');
+      this.fireworks.stop();
+      this._showDiffSelector();
+    });
+    document.getElementById('btn-new-category').addEventListener('click', () => {
+      document.getElementById('victory-overlay').classList.remove('active');
+      this.fireworks.stop();
+      this._startGame();
+    });
+
+    document.getElementById('btn-restart-defeat').addEventListener('click', () => {
+      document.getElementById('defeat-overlay').classList.remove('active');
+      this._startGame();
+    });
+    document.getElementById('btn-change-diff').addEventListener('click', () => {
+      document.getElementById('defeat-overlay').classList.remove('active');
+      this._showDiffSelector();
+    });
+  }
+
+  begin() {
+    const overlay = document.getElementById('warning-overlay');
+    overlay.classList.add('active');
+
+    this.countdownMgr.countdown(5, n => {
+      document.getElementById('countdown-number').textContent = n;
+      const flash = document.createElement('div');
+      flash.className = 'lava-flash';
+      document.body.appendChild(flash);
+      setTimeout(() => flash.remove(), 350);
+      document.body.classList.add('shake');
+      setTimeout(() => document.body.classList.remove('shake'), 500);
+    }, () => {
+      overlay.classList.remove('active');
+      document.body.classList.add('game-mode');
+      document.getElementById('game-screen').classList.add('active');
+      this._showDiffSelector();
+    });
+  }
+
+  _showDiffSelector() {
+    document.getElementById('difficulty-selector').classList.add('active');
+  }
+  _hideDiffSelector() {
+    document.getElementById('difficulty-selector').classList.remove('active');
+  }
+
+  _startGame() {
+    // Cancel any running grace period from a previous round
+    this.gracePeriodMgr.cancel();
+
+    // Reset state
+    this.over = false;
+    this.paused = false;
+    this.scoreManager.reset();
+    this.wordValidator.reset();
+    this.towerBuilder.reset();
+    this.lavaEngine.reset();
+    UIManager.clearWords();
+    if (this.collisionLoopId) clearInterval(this.collisionLoopId);
+
+    // Config
+    const cfg = this._diffConfig();
+    this.targetBlocks = cfg.target;
+    this.lavaEngine.setDifficulty(this.difficulty);
+
+    // Pick category
+    const cat = this.categoryEngine.pickRandom();
+    document.getElementById('category-badge').textContent = cat;
+    const diffBadge = document.getElementById('difficulty-badge');
+    diffBadge.textContent = this.difficulty.charAt(0).toUpperCase() + this.difficulty.slice(1);
+    diffBadge.className = `diff-${this.difficulty}`;
+
+    // Update HUD
+    UIManager.updateScore(0);
+    UIManager.updateCombo(1);
+    UIManager.updateHeight(0, this.targetBlocks);
+
+    // Set target line & player
+    this._setTargetLine();
+    this._updatePlayerPosition(0);
+
+    // Focus input immediately — player can type during grace period
+    document.getElementById('word-input').value = '';
+    document.getElementById('word-input').focus();
+    document.getElementById('btn-pause').textContent = '⏸ Pause';
+
+    // ── GRACE PERIOD ──
+    // Show the overlay; lava + collision loop start only after it ends
+    this.gracePeriodMgr.run(
+      null, // no per-tick callback needed
+      () => {
+        // Grace period over — unleash the lava
+        this.lavaEngine.start();
+        this.collisionLoopId = setInterval(() => this._checkCollisions(), 60);
+      }
+    );
+  }
+
+  _setTargetLine() {
+    const arenaH = document.getElementById('tower-canvas-container').clientHeight;
+    const targetPx = Math.min(arenaH * 0.85, this.targetBlocks * 33 + 60);
+    const lineBottom = Math.min(arenaH - 60, targetPx);
+    document.getElementById('target-line').style.bottom = `${lineBottom}px`;
+    this._targetLinePx = lineBottom;
+  }
+
+  _submitWord() {
+    if (this.over || this.paused) return;
+    const input = document.getElementById('word-input');
+    const raw = input.value.trim();
+    if (!raw) return;
+
+    const result = this.wordValidator.validate(raw, this.categoryEngine.wordList);
+
+    if (result.valid) {
+      const pts = this.scoreManager.addWord(raw.length);
+      const blockCount = this.towerBuilder.addBlock(raw);
+
+      UIManager.updateScore(this.scoreManager.score);
+      UIManager.updateCombo(this.scoreManager.combo);
+      UIManager.updateHeight(blockCount, this.targetBlocks);
+      UIManager.setFeedback(`✓ "${raw}" — nice!`, 'correct');
+      UIManager.showComboFlash(this.scoreManager.combo);
+      UIManager.addWordChip(raw, pts);
+
+      this._updatePlayerPosition(blockCount);
+
+      const inputEl = document.getElementById('word-input');
+      const rect = inputEl.getBoundingClientRect();
+      UIManager.floatingScore(pts, rect.left + rect.width / 2, rect.top);
+      UIManager.burstStars(rect.left + rect.width / 2, rect.top);
+
+      input.classList.remove('input-correct','input-wrong');
+      void input.offsetWidth;
+      input.classList.add('input-correct');
+      setTimeout(() => input.classList.remove('input-correct'), 400);
+
+      // Check for instant victory even during grace (if target reached early)
+      if (this.towerBuilder.getBlockCount() >= this.targetBlocks) {
+        this.gracePeriodMgr.cancel();
+        this._triggerVictory();
+      }
+
+    } else if (result.reason === 'duplicate') {
+      UIManager.setFeedback(`"${raw}" already used!`, 'dup');
+      input.classList.remove('input-correct','input-wrong');
+      void input.offsetWidth;
+      input.classList.add('input-wrong');
+      setTimeout(() => input.classList.remove('input-wrong'), 400);
+    } else {
+      UIManager.setFeedback(`"${raw}" is not in ${this.categoryEngine.currentCategory}`, 'wrong');
+      input.classList.remove('input-correct','input-wrong');
+      void input.offsetWidth;
+      input.classList.add('input-wrong');
+      setTimeout(() => input.classList.remove('input-wrong'), 400);
+    }
+
+    input.value = '';
+    input.focus();
+  }
+
+  _updatePlayerPosition(blockCount) {
+    const towerH = this.towerBuilder.getHeightPx();
+    const playerBottom = towerH + 4;
+    this.playerBottom = playerBottom;
+
+    const player = document.getElementById('player');
+    player.style.bottom = `${playerBottom}px`;
+    player.style.left = '50%';
+    player.style.transform = 'translateX(-50%)';
+
+    const arenaH = document.getElementById('tower-canvas-container').clientHeight;
+    UIManager.updateLavaMeter(this.lavaEngine.getTopPx(), arenaH);
+  }
+
+  _checkCollisions() {
+    if (this.over || this.paused) return;
+
+    const arenaH = document.getElementById('tower-canvas-container').clientHeight;
+    const lavaH = this.lavaEngine.getTopPx();
+    UIManager.updateLavaMeter(lavaH, arenaH);
+
+    const towerH = this.towerBuilder.getHeightPx();
+    this.playerBottom = towerH + 4;
+    document.getElementById('player').style.bottom = `${this.playerBottom}px`;
+
+    if (this.collisionDetector.check(lavaH, this.playerBottom)) {
+      this._triggerDefeat();
+      return;
+    }
+
+    if (this.collisionDetector.checkVictory(this.towerBuilder.getBlockCount(), this.targetBlocks)) {
+      this._triggerVictory();
+    }
+  }
+
+  _triggerVictory() {
+    if (this.over) return;
+    this.over = true;
+    this.lavaEngine.pause();
+    clearInterval(this.collisionLoopId);
+
+    const isNewHS = this.scoreManager.checkHighScore();
+    const hs = this.scoreManager.getHighScore();
+
+    document.getElementById('win-score').textContent   = this.scoreManager.score.toLocaleString();
+    document.getElementById('win-height').textContent  = this.towerBuilder.getBlockCount();
+    document.getElementById('win-words').textContent   = this.wordValidator.usedWords.size;
+    document.getElementById('win-highscore').textContent = hs.toLocaleString();
+
+    document.getElementById('new-high-score-tag').style.display = isNewHS ? 'inline-block' : 'none';
+    document.getElementById('victory-overlay').classList.add('active');
+    this.fireworks.start();
+  }
+
+  _triggerDefeat() {
+    if (this.over) return;
+    this.over = true;
+    this.lavaEngine.pause();
+    clearInterval(this.collisionLoopId);
+
+    document.getElementById('player').classList.add('player-on-lava');
+
+    this.scoreManager.checkHighScore();
+    const newHs = this.scoreManager.getHighScore();
+
+    document.getElementById('lose-score').textContent   = this.scoreManager.score.toLocaleString();
+    document.getElementById('lose-height').textContent  = this.towerBuilder.getBlockCount();
+    document.getElementById('lose-words').textContent   = this.wordValidator.usedWords.size;
+    document.getElementById('lose-highscore').textContent = newHs.toLocaleString();
+    document.getElementById('defeat-category-msg').textContent =
+      `You typed ${this.wordValidator.usedWords.size} ${this.categoryEngine.currentCategory} — but the lava wanted more.`;
+
+    const flash = document.createElement('div');
+    flash.className = 'lava-flash';
+    flash.style.background = 'rgba(255,34,0,0.6)';
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 500);
+
+    setTimeout(() => {
+      document.getElementById('player').classList.remove('player-on-lava');
+      document.getElementById('defeat-overlay').classList.add('active');
+    }, 800);
+  }
+
+  _togglePause() {
+    if (this.over) return;
+    this.paused = !this.paused;
+    if (this.paused) {
+      this.lavaEngine.pause();
+      document.getElementById('pause-overlay').classList.add('active');
+      document.getElementById('btn-pause').textContent = '▶ Resume';
+    } else {
+      this.lavaEngine.resume();
+      document.getElementById('pause-overlay').classList.remove('active');
+      document.getElementById('btn-pause').textContent = '⏸ Pause';
+    }
+  }
+
+  _confirmRestart() {
+    this.gracePeriodMgr.cancel();
+    this.lavaEngine.pause();
+    this.over = true;
+    clearInterval(this.collisionLoopId);
+    setTimeout(() => {
+      document.getElementById('victory-overlay').classList.remove('active');
+      document.getElementById('defeat-overlay').classList.remove('active');
+      this.fireworks.stop();
+      this._startGame();
+    }, 100);
+  }
+}
+
+/* =============================================================
+   INIT
+   ============================================================= */
+const game = new Game();
+
+const landingPage = new LandingPage(() => {
+  game.begin();
+});
+
+landingPage.show();
+
+window.addEventListener('resize', () => {
+  if (!game.over) {
+    game._setTargetLine();
+    game._updatePlayerPosition(game.towerBuilder.getBlockCount());
+    if (document.getElementById('fireworks-canvas')) {
+      game.fireworks.canvas.width = window.innerWidth;
+      game.fireworks.canvas.height = window.innerHeight;
+    }
+  }
+});
+</script>
+</body>
+</html>
